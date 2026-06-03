@@ -1,0 +1,346 @@
+.email-template-page {
+  width: 100%;
+}
+
+.email-template-loading {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.email-template-alert {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
+.email-template-alert.error {
+  border: 1px solid #ef9a9a;
+  background: #ffebee;
+  color: #c62828;
+}
+
+.email-template-alert.success {
+  border: 1px solid #a5d6a7;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.email-template-alert.info {
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.email-template-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  background: #fff;
+  padding: 16px 18px;
+}
+
+.email-template-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.email-template-intro {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.email-template-table-wrap {
+  /* Keep card/title fixed and scroll only table rows */
+  max-height: calc(100vh - var(--header-height) - 330px);
+  overflow: auto;
+}
+
+.email-template-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.email-template-table th,
+.email-template-table td {
+  border-bottom: 1px solid #edf2f7;
+  padding: 10px;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.email-template-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  color: #4b5563;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .email-template-table-wrap {
+    max-height: calc(100vh - var(--header-height) - 280px);
+  }
+}
+
+.email-template-table td.actions {
+  text-align: right;
+}
+
+.email-template-type {
+  font-weight: 600;
+}
+
+.email-template-pill {
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.email-template-pill.active {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.email-template-pill.inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+.email-template-row-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.email-template-icon-btn {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #0f2b57;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.email-template-icon-btn.danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.email-template-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.email-template-edit-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.email-template-edit-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.email-template-edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.email-template-tabs {
+  margin-bottom: 14px;
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  background: #fff;
+  padding: 6px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.email-template-tab {
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.email-template-tab.active {
+  color: #1d4ed8;
+  border-bottom: 2px solid #3b82f6;
+}
+
+.email-template-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.email-template-field label {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.email-template-field input,
+.email-template-field textarea {
+  border: 1px solid #d8e1ec;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+
+.email-template-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.email-template-field textarea.large {
+  min-height: 320px;
+}
+
+.email-template-field-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.email-template-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.email-template-btn {
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.email-template-btn.primary {
+  border: 1px solid #131d31;
+  background: #131d31;
+  color: #fff;
+}
+
+.email-template-btn.secondary {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #0f2b57;
+}
+
+.email-template-btn.danger {
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #fff;
+}
+
+.email-template-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.email-template-btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: et-spin 0.7s linear infinite;
+}
+
+@keyframes et-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.email-template-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 20px;
+}
+
+.email-template-modal {
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid #e6ebf2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.email-template-modal.sm {
+  width: min(480px, 100%);
+}
+
+.email-template-modal-header {
+  border-bottom: 1px solid #edf2f7;
+  padding: 12px 14px;
+}
+
+.email-template-modal-header h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.email-template-modal-body {
+  padding: 12px 14px;
+}
+
+.email-template-modal-footer {
+  border-top: 1px solid #edf2f7;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.email-template-preview-block {
+  border: 1px solid #e6ebf2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+}
+
+.email-template-preview-block h5 {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,139 @@
+/* Viewer Dashboard — aligned with Credit Dashboard visual style */
+
+.viewer-dashboard-loading {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-dashboard-alert {
+  border: 1px solid #ef9a9a;
+  background: #ffebee;
+  color: #c62828;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.viewer-dashboard-alert button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.viewer-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.viewer-metric-tile .metric-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  min-height: 140px;
+}
+
+.viewer-metric-tile .metric-value {
+  color: #003563 !important;
+}
+
+.viewer-metric-tile--due .metric-value {
+  color: #f59e0b !important;
+}
+
+.viewer-metric-tile--overdue .metric-value {
+  color: #dc2626 !important;
+}
+
+.viewer-metric-tile--released .metric-value {
+  color: #64748b !important;
+}
+
+.viewer-metric-link {
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  color: #003563;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+.viewer-metric-link:hover {
+  text-decoration: underline;
+}
+
+.viewer-table-wrap {
+  max-height: calc(100vh - var(--header-height) - 340px);
+  overflow: auto;
+}
+
+.viewer-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.viewer-table th,
+.viewer-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 0.86rem;
+  vertical-align: middle;
+}
+
+.viewer-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.viewer-table tr.clickable {
+  cursor: pointer;
+}
+
+.viewer-table tr.clickable:hover {
+  background: #f8fafc;
+}
+
+.viewer-table-btn {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #003563;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewer-table-btn:hover {
+  background: #f8fafc;
+}
+
+@media (max-width: 980px) {
+  .viewer-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .viewer-table-wrap {
+    max-height: calc(100vh - var(--header-height) - 300px);
+  }
+}
+
+@media (max-width: 640px) {
+  .viewer-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

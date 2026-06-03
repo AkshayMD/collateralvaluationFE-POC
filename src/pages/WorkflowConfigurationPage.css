@@ -1,0 +1,239 @@
+.workflow-config-page {
+  margin: 0;
+  padding: 1rem 0;
+}
+
+.workflow-config-hero {
+  border: 1px solid var(--border, #ebeae4);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  background: #fff;
+}
+
+.workflow-config-hero h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+  color: #111827;
+}
+
+.workflow-config-hero p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.workflow-config-alert {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.workflow-config-alert button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  color: inherit;
+}
+
+.workflow-config-alert.error {
+  border: 1px solid #ef9a9a;
+  background: #ffebee;
+  color: #c62828;
+}
+
+.workflow-config-alert.success {
+  border: 1px solid #a5d6a7;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.workflow-config-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  background: #fff;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.workflow-config-card h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: #111827;
+}
+
+.workflow-config-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.workflow-config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+
+.workflow-config-field span {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.workflow-config-field select {
+  border: 1px solid #d8e1ec;
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  background: #fff;
+  color: #111827;
+  font-size: 0.9rem;
+}
+
+.workflow-config-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  font-size: 0.9rem;
+  min-height: 38px;
+}
+
+.workflow-config-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.workflow-config-btn {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #0f2b57;
+  border-radius: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workflow-config-btn.primary {
+  border: 1px solid #131d31;
+  background: linear-gradient(180deg, #1b2e4e 0%, #131d31 100%);
+  color: #fff;
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.workflow-config-btn.primary:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.workflow-config-btn.danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.workflow-config-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.workflow-config-helper {
+  margin-top: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+}
+
+.workflow-config-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.workflow-config-filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.workflow-config-loading {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-config-table-wrap {
+  overflow-x: auto;
+}
+
+.workflow-config-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 920px;
+}
+
+.workflow-config-table th,
+.workflow-config-table td {
+  border-bottom: 1px solid #edf2f7;
+  padding: 10px 8px;
+  font-size: 0.86rem;
+  text-align: left;
+  color: #1f2937;
+}
+
+.workflow-config-table th {
+  font-weight: 700;
+  color: #374151;
+  background: #f8fafc;
+}
+
+.workflow-config-pill {
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.workflow-config-pill.active {
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+  color: #2e7d32;
+}
+
+.workflow-config-pill.inactive {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.workflow-config-table-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.workflow-config-empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 18px 0;
+}

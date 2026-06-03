@@ -1,0 +1,220 @@
+.gold-config-page {
+  width: 100%;
+}
+
+.gold-config-loading {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gold-config-alert {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+
+.gold-config-alert.error {
+  border: 1px solid #ef9a9a;
+  background: #ffebee;
+  color: #c62828;
+}
+
+.gold-config-alert.success {
+  border: 1px solid #a5d6a7;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.gold-config-alert.warn {
+  border: 1px solid #facc15;
+  background: #fffbeb;
+  color: #854d0e;
+}
+
+.gold-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gold-stat-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  background: #fff;
+  padding: 12px;
+}
+
+.gold-stat-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+.gold-stat-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1786e7;
+}
+
+.gold-purity-card,
+.gold-meta-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  background: #fff;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.gold-purity-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.gold-purity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.gold-purity-grid span {
+  display: block;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.gold-purity-grid strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.5rem;
+}
+
+.gold-meta-card {
+  font-size: 0.9rem;
+  color: #64748b;
+  display: grid;
+  gap: 4px;
+}
+
+.gold-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gold-primary-btn,
+.gold-secondary-btn {
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gold-primary-btn {
+  border: 1px solid #131d31;
+  background: #131d31;
+  color: #fff;
+}
+
+.gold-secondary-btn {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #0f2b57;
+}
+
+.gold-secondary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.gold-sync-status {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 0.86rem;
+}
+
+.gold-sync-error {
+  color: #c62828;
+}
+
+.gold-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 20px;
+}
+
+.gold-modal {
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid #e6ebf2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.gold-modal-sm {
+  width: min(520px, 100%);
+}
+
+.gold-modal-header {
+  border-bottom: 1px solid #edf2f7;
+  padding: 12px 14px;
+}
+
+.gold-modal-header h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.gold-modal-body {
+  padding: 12px 14px;
+}
+
+.gold-modal-body p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.gold-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.gold-field label {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.gold-field input {
+  border: 1px solid #d8e1ec;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.88rem;
+}
+
+.gold-modal-footer {
+  border-top: 1px solid #edf2f7;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .gold-top-grid,
+  .gold-purity-grid {
+    grid-template-columns: 1fr;
+  }
+}

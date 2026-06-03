@@ -1,0 +1,170 @@
+.email-config-page {
+  width: 100%;
+}
+
+.email-config-loading {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.email-alert {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
+.email-alert.error {
+  border: 1px solid #ef9a9a;
+  background: #ffebee;
+  color: #c62828;
+}
+
+.email-alert.success {
+  border: 1px solid #a5d6a7;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.email-config-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  background: #fff;
+  padding: 16px 18px;
+}
+
+.email-config-card h3 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.email-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .email-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.email-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.email-field label {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.email-field input {
+  border: 1px solid #d8e1ec;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.88rem;
+}
+
+.email-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.email-btn {
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.email-btn.primary {
+  border: 1px solid #131d31;
+  background: #131d31;
+  color: #fff;
+}
+
+.email-btn.secondary {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #0f2b57;
+}
+
+.email-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.email-btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: email-spin 0.7s linear infinite;
+}
+
+@keyframes email-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.email-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 20px;
+}
+
+.email-modal {
+  width: min(480px, 100%);
+  border: 1px solid #e6ebf2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.email-modal-header {
+  border-bottom: 1px solid #edf2f7;
+  padding: 12px 14px;
+}
+
+.email-modal-header h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.email-modal-body {
+  padding: 12px 14px;
+}
+
+.email-modal-footer {
+  border-top: 1px solid #edf2f7;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.email-field-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 4px;
+}

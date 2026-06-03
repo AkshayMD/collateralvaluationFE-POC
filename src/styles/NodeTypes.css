@@ -1,0 +1,178 @@
+.node {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  min-width: 180px;
+  box-shadow: 0 2px 8px var(--shadow-md);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.node:hover {
+  box-shadow: 0 4px 12px var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.start-node {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  text-align: center;
+}
+
+.end-node {
+  background: linear-gradient(135deg, #334155 0%, #131d31 100%);
+  color: white;
+  text-align: center;
+}
+
+/* Unique CSS for step node rectangle - no dependency on .node class */
+.step-node-title {
+  font-weight: 600;
+  color: var(--node-text);
+  font-size: 0.875rem;
+}
+
+/* Keep old .step-node class for backward compatibility if needed elsewhere */
+.step-node {
+  background: var(--node-bg) !important;
+  border: 2px solid #cbd5e1 !important;
+}
+
+.step-node.parallel:not(.completed):not(.current):not(.failed) {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  border-width: 3px;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+[data-theme="dark"] .step-node.parallel:not(.completed):not(.current):not(.failed) {
+  background: #451a03 !important;
+}
+
+.step-node.parallel:not(.completed):not(.current):not(.failed):hover {
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+  border-color: #d97706;
+}
+
+.step-node.completed {
+  border-color: #10b981 !important;
+  background: #d1fae5 !important;
+  border-width: 3px !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+}
+
+[data-theme="dark"] .step-node.completed {
+  background: #064e3b !important;
+}
+
+.step-node.completed:hover {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+  border-color: #059669 !important;
+}
+
+.step-node.failed {
+  border-color: #ef4444 !important;
+  background: #fee2e2 !important;
+  border-width: 3px !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3) !important;
+}
+
+[data-theme="dark"] .step-node.failed {
+  background: #7f1d1d !important;
+}
+
+.step-node.failed:hover {
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+  border-color: #dc2626 !important;
+}
+
+.step-node.current:not(.completed) {
+  border-color: #64748b !important;
+  background: #f1f5f9 !important;
+  border-width: 3px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme="dark"] .step-node.current:not(.completed) {
+  background: #1e293b !important;
+}
+
+.step-node.current:not(.completed):hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18) !important;
+  border-color: #475569 !important;
+}
+
+.node-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.node-title {
+  font-weight: 600;
+  color: var(--node-text);
+  font-size: 0.875rem;
+}
+
+.parallel-badge {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background: #f59e0b;
+  color: white;
+  border-radius: 9999px;
+}
+
+.completed-badge {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background: #10b981;
+  color: white;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.current-badge {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background: #64748b;
+  color: white;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.failed-badge {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background: #ef4444;
+  color: white;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.node-content {
+  font-size: 0.75rem;
+  color: var(--node-content);
+}
+
+.node-info {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.approval-type {
+  padding: 0.125rem 0.5rem;
+  background: var(--approval-bg);
+  color: var(--approval-text);
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.approver-count {
+  color: var(--node-content);
+}

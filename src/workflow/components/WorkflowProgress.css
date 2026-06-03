@@ -1,0 +1,33 @@
+/**
+ * Workflow progress diagram — neutral chrome (no blue scrim / edges).
+ * Used with className on ReactFlow root.
+ */
+.workflow-progress-flow {
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.workflow-progress-flow .react-flow__controls {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.workflow-progress-flow .react-flow__controls-button {
+  border-bottom: 1px solid #e2e8f0;
+  fill: #334155;
+}
+
+.workflow-progress-flow .react-flow__controls-button:hover {
+  background: #f1f5f9;
+}
+
+.workflow-progress-flow .react-flow__minimap {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.workflow-progress-flow .react-flow__attribution {
+  font-size: 10px;
+  opacity: 0.45;
+}

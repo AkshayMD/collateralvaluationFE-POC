@@ -1,0 +1,21 @@
+/**
+ * FractalHive Tabs — isolate Radix tab markup from MUI CssBaseline and global
+ * `button` / `fieldset` rules so list + trigger chrome stay predictable.
+ * Selectors use [data-slot] from this module only.
+ */
+[data-slot='tabs'] {
+  isolation: isolate;
+}
+
+[data-slot='tabs-list'] {
+  box-sizing: border-box;
+}
+
+[data-slot='tabs-trigger'] {
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  box-sizing: border-box;
+}

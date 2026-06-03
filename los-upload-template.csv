@@ -1,0 +1,3 @@
+SourceSystem,SourceAssetID,AssetType,ValuationAmount,ValuationDate,Currency,VTrackCustomerId
+LOS,FD_12345,Fixed Deposit,200000.00,2026-02-28,INR,100
+LOS,RE_90021,Real Estate,12500000.00,2026-03-01,INR,101

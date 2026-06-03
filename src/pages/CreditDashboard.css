@@ -1,0 +1,230 @@
+/* Credit Dashboard — aligned with Admin Dashboard layout & tokens */
+
+.credit-dashboard-loading {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.credit-skeleton-line,
+.credit-skeleton-pill,
+.credit-skeleton-actions {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eef2f7 0%, #e3e8ef 50%, #eef2f7 100%);
+  background-size: 200% 100%;
+  animation: credit-skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.credit-skeleton-line {
+  height: 12px;
+  width: 85%;
+}
+
+.credit-skeleton-line-wide {
+  width: 95%;
+}
+
+.credit-skeleton-line-short {
+  width: 48px;
+}
+
+.credit-skeleton-pill {
+  height: 22px;
+  width: 92px;
+  border-radius: 999px;
+}
+
+.credit-skeleton-actions {
+  height: 30px;
+  width: 122px;
+}
+
+@keyframes credit-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.credit-dashboard-alert {
+  border: 1px solid #ef9a9a;
+  background: #ffebee;
+  color: #c62828;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.credit-dashboard-alert button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Metrics — MetricCard wrappers */
+.credit-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.credit-metric-tile .metric-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  min-height: 140px;
+}
+
+.credit-metric-tile .metric-value {
+  color: #003563 !important;
+}
+
+.credit-metric-tile--due .metric-value {
+  color: #f59e0b !important;
+}
+
+.credit-metric-tile--overdue .metric-value {
+  color: #dc2626 !important;
+}
+
+.credit-metric-tile--released .metric-value {
+  color: #64748b !important;
+}
+
+.credit-metric-link {
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  color: #003563;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+.credit-metric-link:hover {
+  text-decoration: underline;
+}
+
+.credit-table-wrap {
+  overflow-x: auto;
+}
+
+.credit-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.credit-table th,
+.credit-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 0.86rem;
+  vertical-align: middle;
+}
+
+.credit-table th {
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.credit-valid {
+  color: #166534;
+  font-weight: 600;
+}
+
+.credit-invalid {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.credit-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.credit-table-btn {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #003563;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.credit-table-btn:hover {
+  background: #f8fafc;
+}
+
+.credit-table-btn-primary {
+  background: #003563;
+  border-color: #003563;
+  color: #fff;
+}
+
+.credit-table-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.status-badge.status-sm {
+  font-size: 0.68rem;
+  padding: 3px 8px;
+}
+
+.status-badge.status-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #a5d6a7;
+}
+
+.status-badge.status-error {
+  background: #ffebee;
+  color: #c62828;
+  border-color: #ef9a9a;
+}
+
+.status-badge.status-warning {
+  background: #fff8e1;
+  color: #f57f17;
+  border-color: #ffe082;
+}
+
+.status-badge.status-default {
+  background: #f3f4f6;
+  color: #4b5563;
+  border-color: #e5e7eb;
+}
+
+@media (max-width: 980px) {
+  .credit-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .credit-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

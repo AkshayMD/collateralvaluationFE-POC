@@ -1,0 +1,116 @@
+.pending-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 20px 44px;
+  background: #f8fafc;
+}
+
+.pending-layout {
+  min-height: calc(100vh - 32px);
+  display: grid;
+  place-items: center;
+}
+
+.pending-card {
+  width: min(640px, 100%);
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  padding: 34px 28px;
+  text-align: center;
+}
+
+.pending-icon-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  color: #d97706;
+  background: #fff7ed;
+  border: 1px solid #fde7c4;
+}
+
+.pending-title {
+  margin: 0 0 14px;
+  color: #111827;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 700;
+}
+
+.pending-alert {
+  margin: 0 auto 20px;
+  max-width: 540px;
+  border: 1px solid #f5e2c5;
+  border-radius: 10px;
+  background: #fdf6ec;
+  color: #7c4a0d;
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.pending-alert-symbol {
+  font-size: 0.95rem;
+  line-height: 1.25rem;
+}
+
+.pending-user {
+  margin: 0 auto 20px;
+}
+
+.pending-user-label {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.pending-user-name {
+  margin: 6px 0 2px;
+  color: #0f172a;
+  font-size: 1.66rem;
+  font-weight: 700;
+}
+
+.pending-user-email {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.pending-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pending-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.pending-btn-outline {
+  border: 1px solid #d8e1ec;
+  background: #fff;
+  color: #0f2b57;
+}
+
+.pending-btn-outline:hover {
+  background: #f8fafc;
+}
+

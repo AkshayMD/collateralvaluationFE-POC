@@ -1,0 +1,418 @@
+/* Create Asset — multi-step wizard (rendered inside shared `ModalDialog` + `shad-modal`) */
+
+/* Wider panel; flex so step body scrolls inside fixed max-height */
+.shad-modal.create-asset-wizard-shell {
+  width: min(960px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.create-asset-loading {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Loading asset (create or edit): stepper + spinner in same modal shell */
+.shad-modal.create-asset-wizard-shell > .create-asset-loading--below-stepper {
+  flex: 1 1 auto;
+  min-height: 160px;
+}
+
+.create-asset-modal {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.06),
+    0 20px 40px -12px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--border, #ebeae4);
+  overflow: hidden;
+}
+
+.create-asset-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border, #ebeae4);
+  background: #ffffff;
+}
+
+.create-asset-modal-header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary, #183e58);
+}
+
+.create-asset-modal-close {
+  border: 1px solid var(--border, #d8e1ec);
+  background: #fff;
+  color: #64748b;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 10px;
+  margin: -2px 0 0;
+}
+
+.create-asset-modal-close:hover {
+  color: #0f172a;
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* Stepper — shared by Create/Edit Asset + Approvals Task Details (subtle rail + soft circles) */
+.create-asset-stepper {
+  position: relative;
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--border, #ebeae4);
+  background: #fafbfc;
+  --create-asset-step-fraction: 0;
+}
+
+.create-asset-stepper-track {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  /* Align rail with vertical center of 36px circles */
+  top: 33px;
+  height: 4px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.create-asset-stepper-track-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #eceff3;
+  box-shadow: none;
+}
+
+.create-asset-stepper-track-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(100% * var(--create-asset-step-fraction, 0));
+  max-width: 100%;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  box-shadow: none;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.create-asset-stepper-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.create-asset-stepper-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 72px;
+  max-width: 120px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+
+.create-asset-stepper-item:focus-visible {
+  outline: 2px solid #94a3b8;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.create-asset-stepper-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.create-asset-stepper-circle {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  background: #fff;
+  color: #94a3b8;
+}
+
+.create-asset-stepper-circle.current {
+  background: #475569;
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #cbd5e1;
+  color: #fff;
+  font-weight: 600;
+}
+
+.create-asset-stepper-circle.done {
+  background: #f1f5f9;
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  color: #64748b;
+}
+
+.create-asset-stepper-label {
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.create-asset-stepper-item:has(.create-asset-stepper-circle.current) .create-asset-stepper-label {
+  color: #475569;
+  font-weight: 500;
+}
+
+@media (min-width: 520px) {
+  .create-asset-stepper-label {
+    font-size: 0.72rem;
+  }
+}
+
+.create-asset-alert {
+  border: 1px solid #ef9a9a;
+  background: #ffebee;
+  color: #c62828;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 20px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.create-asset-alert button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.create-asset-staged-notice {
+  border: 1px solid #a5d6a7;
+  background: #e8f5e9;
+  color: #1b5e20;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 20px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+  white-space: pre-line;
+}
+
+.create-asset-staged-notice button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.create-asset-modal-body {
+  padding: 16px 20px 8px;
+  overflow-y: auto;
+}
+
+/* Scrollable step area inside flex wizard shell */
+.shad-modal.create-asset-wizard-shell .create-asset-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.shad-modal.create-asset-wizard-shell form.create-asset-wizard-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.shad-modal.create-asset-wizard-shell .create-asset-modal-header,
+.shad-modal.create-asset-wizard-shell .create-asset-stepper,
+.shad-modal.create-asset-wizard-shell .create-asset-alert {
+  flex-shrink: 0;
+}
+
+.shad-modal.create-asset-wizard-shell .create-asset-modal-footer {
+  flex-shrink: 0;
+}
+
+.create-asset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.create-asset-grid.create-asset-step-hidden {
+  display: none;
+}
+
+.create-asset-grid .full {
+  grid-column: 1 / -1;
+}
+
+.create-asset-section-title {
+  margin: 8px 0 0;
+  font-size: 1.02rem;
+  color: var(--primary, #183e58);
+  font-weight: 700;
+}
+
+/* Inputs inside wizard — match Active Assets filters */
+.create-asset-modal .shad-filter-input,
+.create-asset-modal .shad-filter-select {
+  border-radius: 10px;
+  border-color: var(--border, #d8e1ec);
+  min-height: 40px;
+}
+
+.create-asset-grid small {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 0.74rem;
+}
+
+.create-asset-input-error,
+.shad-filter-input.create-asset-input-error,
+.shad-filter-select.create-asset-input-error {
+  border-color: #dc2626 !important;
+}
+
+.create-asset-field-error {
+  display: block;
+  color: #dc2626;
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.create-asset-review-text {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.hidden-input {
+  display: none;
+}
+
+.create-asset-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.create-asset-upload-btn {
+  border: 1px solid #d8e1ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.create-asset-textarea {
+  width: 100%;
+  border: 1px solid #d8e1ec;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  resize: vertical;
+  min-height: 88px;
+}
+
+.create-asset-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--border, #ebeae4);
+  background: #fafbfc;
+}
+
+.create-asset-btn-back {
+  border: 1px solid var(--border, #d8e1ec);
+  background: #fff;
+  color: var(--primary, #183e58);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-asset-btn-back:hover:not(:disabled) {
+  background: #f8fbff;
+}
+
+.create-asset-btn-back:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.create-asset-btn-next {
+  border: 1px solid #131d31;
+  background: #131d31;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.create-asset-btn-next:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.create-asset-btn-next:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .create-asset-grid {
+    grid-template-columns: 1fr;
+  }
+}
